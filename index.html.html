@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GFR 2017 – 70 MCQs | IPO Exam Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --border: #E2E0D8;
+    --text: #1A1917;
+    --muted: #6B6860;
+    --accent: #1A3A5C;
+    --accent-light: #E6F1FB;
+    --correct: #27500A;
+    --correct-bg: #EAF3DE;
+    --wrong: #A32D2D;
+    --wrong-bg: #FCEBEB;
+    --warn: #854F0B;
+    --warn-bg: #FAEEDA;
+    --tag-ch2: #3C3489;
+    --tag-ch2-bg: #EEEDFE;
+    --tag-ch6: #0F6E56;
+    --tag-ch6-bg: #E1F5EE;
+    --tag-ar: #993C1D;
+    --tag-ar-bg: #FAECE7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 3px solid #0C447C;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+
+  header p { font-size: 0.85rem; opacity: 0.75; }
+
+  .stats-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2.5rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+
+  .stat { font-size: 0.82rem; color: var(--muted); }
+  .stat strong { color: var(--text); font-weight: 600; }
+
+  .progress-bar {
+    flex: 1; min-width: 120px;
+    height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .controls {
+    padding: 1rem 2.5rem;
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-btn {
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .show-answers-btn {
+    margin-left: auto;
+    padding: 0.4rem 1.2rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .show-answers-btn:hover { opacity: 0.85; }
+
+  .questions-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.15s;
+  }
+  .q-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+  }
+
+  .q-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.1rem; }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .tag-ch2 { background: var(--tag-ch2-bg); color: var(--tag-ch2); }
+  .tag-ch6 { background: var(--tag-ch6-bg); color: var(--tag-ch6); }
+  .tag-ar  { background: var(--tag-ar-bg);  color: var(--tag-ar); }
+  .tag-app { background: #FAEEDA; color: #854F0B; }
+
+  .q-text {
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .ar-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--tag-ar-bg);
+    border-left: 3px solid var(--tag-ar);
+    border-radius: 0 4px 4px 0;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    user-select: none;
+  }
+  .option:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .opt-letter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  .option.selected { border-color: #378ADD; background: #E6F1FB; }
+  .option.selected .opt-letter { background: #378ADD; color: #fff; }
+
+  .option.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .option.correct .opt-letter { background: var(--correct); color: #fff; }
+
+  .option.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .option.wrong .opt-letter { background: var(--wrong); color: #fff; }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 0.9rem;
+    padding: 0.75rem 1rem;
+    background: var(--correct-bg);
+    border-left: 3px solid var(--correct);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--correct);
+  }
+  .answer-reveal.show { display: block; }
+  .answer-reveal strong { font-weight: 600; }
+
+  .answer-key-section {
+    max-width: 860px;
+    margin: 2rem auto 0;
+    padding: 0 2rem;
+  }
+
+  .answer-key-section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 0.5rem;
+  }
+
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .ak-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .ak-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    min-width: 28px;
+  }
+
+  .ak-ans {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--correct);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    header { padding: 1.25rem 1rem; }
+    .stats-bar { padding: 0.6rem 1rem; gap: 1rem; }
+    .controls { padding: 0.75rem 1rem; }
+    .questions-container { padding: 1rem; }
+    .answer-key-section { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GFR 2017 — Practice Question Bank</h1>
+  <p>Inspector Posts (IPO) LDCE &nbsp;|&nbsp; General Financial Rules 2017 &nbsp;|&nbsp; 70 Questions</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat">Total: <strong>70</strong></div>
+  <div class="stat">Answered: <strong id="stat-ans">0</strong></div>
+  <div class="stat">Correct: <strong id="stat-cor" style="color:var(--correct)">0</strong></div>
+  <div class="stat">Wrong: <strong id="stat-wrg" style="color:var(--wrong)">0</strong></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="stat" id="stat-pct">0%</div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" onclick="filterQ('all',this)">All (70)</button>
+
+  <button class="filter-btn" onclick="filterQ('ar',this)">Assertion–Reason</button>
+  <button class="filter-btn" onclick="filterQ('app',this)">Application</button>
+  <button class="show-answers-btn" onclick="toggleAllAnswers()">Show All Answers</button>
+</div>
+
+<div class="questions-container" id="q-container"></div>
+
+<div class="answer-key-section">
+  <h2>Answer Key</h2>
+  <div class="answer-grid" id="answer-grid"></div>
+</div>
+
+<script>
+const questions = [
+
+/* ═══════════════════════════════════════════
+   CHAPTER 2 — General Financial Management
+   Rules 7 to 41  |  Q1–Q35
+═══════════════════════════════════════════ */
+
+{id:1, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under which Rule of GFR 2017 is it mandated that all moneys received by or on behalf of the Government must be brought into Government Account without delay?',
+ options:['Rule 5','Rule 7','Rule 9','Rule 10'],
+ answer:1,
+ explanation:'Rule 7 mandates that all moneys received — whether as dues, deposits, or remittances — must be brought into Government Account without delay, in accordance with Articles 150 and 283(1) of the Constitution.'},
+
+{id:2, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Article 284 of the Constitution, moneys received by an officer in connection with the affairs of the Union (other than revenues or public moneys raised by Government) shall be paid into:',
+ options:['Consolidated Fund of India','Contingency Fund of India','Public Account','Escrow Account'],
+ answer:2,
+ explanation:'Rule 8(1)(i) of GFR 2017 states that such moneys shall be paid into the Public Account, as per Article 284 of the Constitution.'},
+
+{id:3, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'An officer discovers that a subordinate has been crediting revenue by debiting a suspense head without specific authority. Which Rule does this violate, and what principle does that Rule establish?',
+ options:['Rule 11 — revenue must be assessed before collection','Rule 12 — dues must not remain outstanding','Rule 13 — credit must follow, not precede, actual realisation','Rule 14 — Finance Ministry must be kept informed'],
+ answer:2,
+ explanation:'Rule 13 explicitly prohibits crediting any sum as revenue by debit to a suspense head unless specially authorised. The core principle is that credit must follow, not precede, actual realisation.'},
+
+{id:4, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Rule 18 of GFR 2017 deals with:',
+ options:['Submission of monthly accounts by subordinate officers','Remission of Revenue','Fines and their recovery','Miscellaneous demands'],
+ answer:1,
+ explanation:'Rule 18 states that a claim to revenue shall not be remitted or abandoned except with the sanction of the competent authority — it deals with Remission of Revenue.'},
+
+{id:5, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Which Rule lays down Standards of Financial Propriety, and which of the following is NOT a principle enumerated under it?',
+ options:['Rule 21 — No authority should spend money if it benefits a rival department','Rule 21 — Expenditure should not be prima facie more than the occasion demands','Rule 21 — Vigilance should match that of a person spending his own money','Rule 21 — Expenditure for a particular person requires a court-enforceable claim or recognised policy'],
+ answer:0,
+ explanation:'Rule 21 lists four principles. "Benefit to a rival department" is not one of them. The rule prohibits self-benefit to the sanctioning authority\'s own advantage — not rival departments. The other three options are actual principles under Rule 21.'},
+
+{id:6, chapter:'ch2', type:'ar', difficulty:'application',
+ text:'Assertion (A): No authority may incur any expenditure from public funds unless sanctioned by a competent authority.\nReason (R): Rule 21 of GFR 2017 lays down this prohibition.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'The Assertion is correct — expenditure without sanction is prohibited. However, this prohibition is under Rule 22 (Expenditure from Public Funds), not Rule 21. Rule 21 deals with Standards of Financial Propriety. So A is true, R is false.'},
+
+{id:7, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'The financial powers of the Government which have NOT been delegated to a subordinate authority shall vest in:',
+ options:['The President of India','The Cabinet Committee on Economic Affairs','The Finance Ministry','The Comptroller and Auditor General'],
+ answer:2,
+ explanation:'Rule 23 (Delegation of Financial Powers) states that financial powers not delegated to a subordinate authority shall vest in the Finance Ministry.'},
+
+{id:8, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A Ministry needs to issue a sanction for expenditure before the budget funds have been formally communicated. Under Rule 25(3), such a sanction must:',
+ options:['Not be issued under any circumstances until funds are available','Be issued with the prior approval of the Finance Ministry only','Specify that expenditure is subject to funds being communicated in the budget of that year','Be treated as lapsed automatically at year end'],
+ answer:2,
+ explanation:'Rule 25(3) permits issuing a sanction before funds are communicated, provided the sanction specifies that such expenditure is subject to funds being communicated in the budget of the year.'},
+
+{id:9, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Rule 26 of GFR 2017, the Controlling Officer is responsible to ensure all of the following EXCEPT:',
+ options:['Expenditure does not exceed budget allocation','Expenditure is incurred for the purpose for which funds were provided','Expenditure is incurred in public interest','Funds are re-appropriated between heads without any approval'],
+ answer:3,
+ explanation:'Rule 26 enumerates four specific duties of a Controlling Officer. Re-appropriation of funds without approval is not one of them — that requires appropriate sanction. The other three are explicitly listed.'},
+
+{id:10, chapter:'ch2', type:'ar', difficulty:'tricky',
+ text:'Assertion (A): All rules, sanctions or orders come into force from the date of their issue unless a different date is specified.\nReason (R): This is because Rule 27 mandates that sanctions must always be prospective and can never operate retrospectively.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'Assertion A correctly reflects Rule 27(1). However, the Reason is incorrect — Rule 27 does NOT say sanctions can "never" operate retrospectively. It simply defaults to the date of issue unless another date is specified. A different (including past) date can be specified. So A is true, R is false.'},
+
+{id:11, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Rule 29 of GFR 2017 deals with:',
+ options:['Lapse of Sanctions','Date of effect of sanction','Procedure for communication of sanctions','Delegation of Financial Powers'],
+ answer:2,
+ explanation:'Rule 29 deals with the Procedure for communication of sanctions — how financial sanctions and orders must be communicated to the Audit Officer and Accounts Officer.'},
+
+{id:12, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A sanction for a fresh charge was issued on 1st April 2024. No payment — either in whole or in part — was made throughout. On which date will this sanction lapse, unless renewed?',
+ options:['31st March 2025 (close of financial year)','1st April 2025 (12 months from issue)','31st December 2024 (9 months)','It will not lapse unless specifically cancelled'],
+ answer:1,
+ explanation:'Rule 30 states that a sanction for a fresh charge lapses if no payment in whole or in part has been made during a period of twelve months from the date of issue. Hence it lapses on 1st April 2025.'},
+
+{id:13, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 30, a sanction for purchase of stores does NOT lapse within the 12-month period if:',
+ options:['The goods are delivered within 12 months','Tenders have been accepted or indent placed on Central Purchase Organisation within 12 months','The Finance Ministry grants an extension','The Accounts Officer certifies availability of funds'],
+ answer:1,
+ explanation:'Rule 30 Proviso (iii) specifically states that for purchase of stores, a sanction shall not lapse if tenders have been accepted (for local/direct purchase) or the indent has been placed on the Central Purchase Organisation within the period of one year — even if actual payment has not been made.'},
+
+{id:14, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Rule 31 of GFR 2017, which sanction does NOT lapse?',
+ options:['A sanction for construction of a building given more than 12 months ago without any expenditure','A sanction for addition to permanent establishment made under a general scheme from year to year','A sanction for hiring a vehicle for a specific event more than 12 months ago','A one-time sanction for a specific training programme given 18 months ago without any expenditure'],
+ answer:1,
+ explanation:'Rule 31 specifically exempts sanctions for additions to permanent establishments made from year to year under a general scheme, or allowances sanctioned for a post or class of Government servants but not yet drawn — these do not lapse.'},
+
+{id:15, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Rule 33(1) of GFR 2017 deals with:',
+ options:['Standards of Financial Propriety','Prompt disposal of cases of loss','Report of Losses','Responsibility of losses'],
+ answer:2,
+ explanation:'Rule 33 deals with "Report of Losses" — the requirement to immediately report any loss or shortage of public money, stores or other government property to the next higher authority, the Statutory Audit Officer, and the Principal Accounts Officer.'},
+
+{id:16, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A loss of Rs. 8,500 due to theft is detected in a subordinate office. Under Rule 33(1), should this be reported?',
+ options:['Yes — all losses must be reported regardless of amount','No — petty losses not exceeding Rs. 10,000 need not be reported','Yes — only if the theft is reported to Police first','No — only losses exceeding Rs. 50,000 require reporting'],
+ answer:1,
+ explanation:'Rule 33(1) specifically exempts "petty losses of value not exceeding Rupees ten thousand" from the mandatory reporting requirement. A loss of Rs. 8,500 falls below this threshold.'},
+
+{id:17, chapter:'ch2', type:'ar', difficulty:'application',
+ text:'Assertion (A): All losses above Rs. 50,000 due to suspected fire, theft or fraud must be reported to the Police.\nReason (R): This is required under Rule 33 of GFR 2017.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'The threshold of Rs. 50,000 for police reporting is correct. However, this requirement is under Rule 34 (Loss of Government Property due to fire, theft, fraud) — not Rule 33. Rule 33 deals with general reporting of losses. So A is true, R is false.'},
+
+{id:18, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Rule 35 of GFR 2017 deals with:',
+ options:['Loss of immovable property by fire, flood etc.','Responsibility of losses','Prompt disposal of cases of loss','Report to Audit and Accounts Officers'],
+ answer:0,
+ explanation:'Rule 35 specifically deals with loss of immovable property (buildings, communications, works) exceeding Rs. 50,000 caused by fire, flood, cyclone, earthquake or other natural causes.'},
+
+{id:19, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Rule 37 of GFR 2017, an officer is held personally responsible for loss sustained through fraud or negligence of another officer to the extent that:',
+ options:['He was the supervising authority of that officer','He contributed to the loss by his own action or negligence','He had knowledge of the fraud but did not report it','He was the Controlling Officer at the time of loss'],
+ answer:1,
+ explanation:'Rule 37 is precise — an officer is held personally responsible for another officer\'s fraud/negligence only to the extent it can be shown that he contributed to the loss by his own action or negligence. Mere supervisory status is not sufficient.'},
+
+{id:20, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Which Rule of GFR 2017 deals with "Prompt disposal of cases of loss"?',
+ options:['Rule 35','Rule 36','Rule 37','Rule 38'],
+ answer:3,
+ explanation:'Rule 38 deals with Prompt disposal of cases of loss — requiring that action at each stage (detection, reporting, write-off, final disposal, action against delinquents, remedial measures) be completed promptly.'},
+
+{id:21, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A file is categorised "Top Secret" and the Audit Officer requests access. Under Rule 41, the correct procedure is:',
+ options:['The file shall not be sent to the Audit Officer under any circumstances','The file may be sent personally to the Head of the Audit Office specifying that it is Top Secret','The file shall be sent only with Finance Ministry approval','Only an abstract of the file may be shared with the Audit Officer'],
+ answer:1,
+ explanation:'Rule 41 states that if a file is categorised as Secret or Top Secret, it may be sent personally to the Head of the Audit Office (not to any junior officer) specifying this fact, who will handle it per standing instructions for classified documents.'},
+
+{id:22, chapter:'ch2', type:'ar', difficulty:'tricky',
+ text:'Assertion (A): Accounts Officers shall watch the realisation of miscellaneous demands of Government not falling under ordinary revenue administration.\nReason (R): This duty is assigned under Rule 17 of GFR 2017.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both the Assertion and the Reason are correct, and Rule 17 (Miscellaneous Demands) is indeed the rule that assigns this duty to Accounts Officers — including watching contributions from State Governments, local funds, and contractors. R correctly explains A.'},
+
+{id:23, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A subordinate officer withholds certain ledger books required by the Audit Officer. Which Rule does this directly violate?',
+ options:['Rule 39','Rule 40','Rule 41','Rule 36'],
+ answer:1,
+ explanation:'Rule 40 explicitly states that a subordinate authority shall not withhold any information, books or other documents required by the Audit Officer or Accounts Officer. Rule 39 covers the duty to afford facilities; Rule 40 specifically prohibits withholding.'},
+
+{id:24, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Rule 19(1) of GFR 2017, statements showing remissions and abandonments of revenue are to be submitted annually to the Audit Officer and Accounts Officer on:',
+ options:['1st April','31st March','1st June','1st January'],
+ answer:2,
+ explanation:'Rule 19(1) requires that such statements be submitted annually on 1st June to the Audit Officer and Accounts Officer concerned. Note the exception: individual remissions below Rs. 1,000 need not be included.'},
+
+{id:25, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 29, which of the following sanctions need NOT be endorsed to the Audit Officers?',
+ options:['Sanctions for procurement contracts above Rs. 10 lakh','Sanctions relating to creation or abolition of posts','Sanctions for supply of goods from GeM portal','Sanctions issued by the Finance Ministry for capital expenditure'],
+ answer:1,
+ explanation:'Rule 29(xi) lists categories of sanctions that need not be endorsed to Audit Officers. These include: sanctions for advances to Government employees, appointment/promotion/transfer orders, creation/continuation/abolition of posts, handing-over-charge, GPF withdrawals, and certain routine sanctions. Sanctions relating to creation or abolition of posts are specifically exempted.'},
+
+{id:26, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Rule 9 of GFR 2017 places the duty of ensuring correct and prompt assessment, collection, and crediting of receipts on:',
+ options:['The Accounts Officer','The Controlling Officer','The concerned Department of the Central Government','The Finance Ministry'],
+ answer:2,
+ explanation:'Rule 9 specifically assigns this duty to the Department of the Central Government concerned — to ensure that receipts and dues are correctly and promptly assessed, collected, and credited to the Consolidated Fund or Public Account.'},
+
+{id:27, chapter:'ch2', type:'ar', difficulty:'recall',
+ text:'Assertion (A): An amount lost through misappropriation may be redrawn on a simple receipt pending investigation.\nReason (R): Under Rule 33(5), this is permitted with the approval of the authority competent to write off the loss.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both are correct. Rule 33(5) permits redrawing an amount lost through misappropriation, defalcation, or embezzlement on a simple receipt — but only pending investigation, recovery, or write-off, and only with the approval of the authority competent to write off the loss in question. R correctly explains A.'},
+
+{id:28, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'A Ministry issues a financial sanction specifying an amount of Rs. 5,00,000. Under Rule 29, how must the amount be expressed?',
+ options:['In figures only — words are only required for amounts above Rs. 10 lakh','In words only to avoid tampering','Both in words and in figures','In the standard numeric format of the Ministry\'s accounting system'],
+ answer:2,
+ explanation:'Rule 29(vi) explicitly requires that all orders conveying sanctions to expenditure of a definite amount or up to a specific limit must express the amount both in words and in figures.'},
+
+{id:29, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 28 of GFR 2017, a subordinate authority requires the prior consent of the Finance Ministry before issuing an order involving:',
+ options:['Purchases above Rs. 25 lakh','Any grant of land or assignment of revenue without general delegation approved by the President','Appointment of consultants for specialised services','Creation of temporary posts for more than three years'],
+ answer:1,
+ explanation:'Rule 28 specifically prohibits a subordinate authority from, without Finance Ministry\'s prior consent, issuing orders involving grant of land, assignment of revenue, concession/grant/lease of mineral or forest rights, or relinquishment of revenue — except in pursuance of general delegation made by or with the approval of the President.'},
+
+{id:30, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'The duty to obtain monthly accounts from subordinate officers and compare them with credit statements from the Accounts Officer lies under:',
+ options:['Rule 7','Rule 9','Rule 10','Rule 14'],
+ answer:2,
+ explanation:'Rule 10 assigns this duty to the Controlling Officer — to obtain monthly accounts and returns from subordinate officers and compare them with statements of credits furnished by the Accounts Officer.'},
+
+{id:31, chapter:'ch2', type:'ar', difficulty:'application',
+ text:'Assertion (A): Departmental proceedings for assessment of responsibility for a loss shall be conducted according to instructions in Appendix 1 and those issued by the Ministry of Personnel.\nReason (R): This is mandated under Rule 38 of GFR 2017.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'The Assertion is correct. However, this is prescribed under Rule 37 (Responsibility of Losses), not Rule 38. Rule 38 deals with Prompt Disposal of Cases of Loss. So A is true, R is false.'},
+
+{id:32, chapter:'ch2', type:'mcq', difficulty:'recall',
+ text:'Under Rule 33(5), an amount lost through misappropriation or defalcation may be redrawn on a simple receipt pending investigation. This requires the approval of:',
+ options:['The Finance Ministry','The Controlling Officer','The authority competent to write off the loss','The Principal Accounts Officer'],
+ answer:2,
+ explanation:'Rule 33(5) is explicit — the approval required is from the authority competent to write off the loss in question — not the Finance Ministry or Controlling Officer per se, unless that authority happens to be one of those.'},
+
+{id:33, chapter:'ch2', type:'mcq', difficulty:'application',
+ text:'Rule 33(3) requires a report of loss to be made at two stages. Which is the correct sequence?',
+ options:['Preliminary estimate → Final audit report','Initial report when suspicion arises → Final report after investigation indicating nature, extent and prospects of recovery','FIR with Police → Report to Finance Ministry','Oral intimation to Head of Department → Written report to Audit Officer'],
+ answer:1,
+ explanation:'Rule 33(3) mandates two stages: (i) an initial report as soon as a suspicion arises that a loss has taken place, and (ii) a final report after investigation, indicating the nature and extent of the loss, errors or neglect of rules, and prospects of recovery.'},
+
+{id:34, chapter:'ch2', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 19(1), which category of remissions is specifically excluded from the annual statement?',
+ options:['Remissions above Rs. 10,000 sanctioned by the Head of Department','Individual remissions below Rs. 1,000','Remissions relating to State Government contributions','All remissions granted by a competent authority under statute'],
+ answer:1,
+ explanation:'Rule 19(1) specifically provides that individual remissions below Rupees one thousand need not be included in the annual statements submitted on 1st June.'},
+
+{id:35, chapter:'ch2', type:'ar', difficulty:'tricky',
+ text:'Assertion (A): The Department of Posts is exempt from submitting annual statements of remissions and abandonments of revenue as required under Rule 19(1).\nReason (R): This exemption exists because the Department of Posts operates under separate postal legislation.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'The Assertion is correct — Rule 19(1) explicitly states "other than those in the Department of Posts" when listing who must submit these statements. However, the reason given is incorrect — the rule does not cite postal legislation as the basis for this exemption. So A is true, R is false.'},
+
+/* ═══════════════════════════════════════════
+   CHAPTER 6 — Procurement of Goods & Services
+   Rules 142 to 206  |  Q36–Q70
+═══════════════════════════════════════════ */
+
+{id:36, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Rule 143 of GFR 2017 defines the term "Goods". Which of the following is explicitly EXCLUDED from this definition?',
+ options:['Livestock','Software and technology transfer','Books, publications and periodicals for a library','Spare parts and assemblies'],
+ answer:2,
+ explanation:'Rule 143 explicitly states that "goods" excludes books, publications, periodicals etc. for a library. All other listed items — livestock, software/technology transfer, spare parts — are included in the definition.'},
+
+{id:37, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Under Rule 144 (Fundamental Principles of Public Buying), which of the following is a mandated yardstick for public procurement?',
+ options:['Technical specifications must always refer to a specific brand or trade name for quality assurance','All Ministries/Departments shall prepare Annual Procurement Plan before commencement of the year','Demand for goods should be split into smaller quantities to attract more bidders','Procurement cycle schedule may be published after the contract is awarded'],
+ answer:1,
+ explanation:'Rule 144(ix) explicitly mandates that all Ministries/Departments shall prepare an Annual Procurement Plan before commencement of the year and place it on their website. Splitting demands (Rule 157 prohibits this), brand-specific specs (prohibited), and post-award schedule publication are all contrary to GFR principles.'},
+
+{id:38, chapter:'ch6', type:'ar', difficulty:'application',
+ text:'Assertion (A): Under Rule 149, procurement through GeM up to Rs. 50,000 may be made through any available supplier meeting requisite quality and specification.\nReason (R): This is because the Government has delegated full procurement powers to Ministries for all GeM purchases without any monetary ceiling.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'The Assertion is correct — Rule 149(i) allows purchase up to Rs. 50,000 through any available GeM supplier. However, the Reason is wrong — Rule 149 does impose tiered monetary ceilings (Rs. 50,000; up to Rs. 10,00,000; above Rs. 10,00,000), each with different procedural requirements. Full powers without any ceiling is incorrect. So A is true, R is false.'},
+
+{id:39, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A Ministry wishes to procure goods worth Rs. 8,00,000 through GeM. Which procedure must be followed?',
+ options:['Any available GeM supplier meeting specifications','GeM seller with lowest price from at least three different manufacturers','Mandatory online bidding or reverse auction','Limited Tender Enquiry outside GeM'],
+ answer:1,
+ explanation:'Rule 149(ii) states that for procurement above Rs. 50,000 and up to Rs. 10,00,000 through GeM, it must be through the GeM seller having the lowest price from available sellers of at least three different manufacturers meeting the requisite quality, specification and delivery period.'},
+
+{id:40, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'A demand for goods should not be divided into small quantities to avoid the sanction of higher authority. This principle is laid down in:',
+ options:['Rule 144 only','Rule 157 only','Both Rule 149(viii) and Rule 157','Rule 154'],
+ answer:2,
+ explanation:'The anti-splitting principle appears in two places: Rule 149(viii) specifically covers GeM purchases, and Rule 157 covers general procurement outside GeM. Both must be kept in mind — split demands to avoid GeM\'s L-1 bidding or to avoid higher authority sanction are prohibited.'},
+
+{id:41, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Under Rule 151(ii) of GFR 2017, a bidder debarred under Sub-section (i) (conviction under Prevention of Corruption Act, IPC, etc.) shall not be eligible to participate in procurement for a period not exceeding:',
+ options:['Two years','Three years','Five years','Seven years'],
+ answer:1,
+ explanation:'Rule 151(ii) specifies that a bidder debarred under sub-section (i) (conviction-based debarment) shall not be eligible for a period not exceeding three years from the date of debarment. This list is maintained by the Department of Expenditure (DoE).'},
+
+{id:42, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'A procuring entity determines that a bidder has breached the Code of Integrity. Under Rule 151(iii), the maximum debarment period it can impose is:',
+ options:['Three years','Five years','Two years','Seven years'],
+ answer:2,
+ explanation:'Rule 151(iii) provides that a procuring entity (not DoE) may debar a bidder for breaching the Code of Integrity for a period not exceeding two years. This is distinct from conviction-based debarment under Rule 151(ii) which is up to three years and maintained by DoE.'},
+
+{id:43, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Purchase of goods without quotation (Rule 154) is permitted up to:',
+ options:['Rs. 25,000 on each occasion','Rs. 50,000 on each occasion','Rs. 1,00,000 on each occasion','Rs. 5,00,000 on each occasion'],
+ answer:1,
+ explanation:'Rule 154 permits purchase of goods up to Rs. 50,000 (Rupees fifty thousand) on each occasion without inviting quotations or bids, based on a personal satisfaction certificate by the competent authority.'},
+
+{id:44, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Purchase by Purchase Committee under Rule 155 applies when the value of goods (not available on GeM) is:',
+ options:['Up to Rs. 25,000','Above Rs. 25,000 and up to Rs. 2,50,000','Above Rs. 50,000 and up to Rs. 5,00,000','Above Rs. 5,00,000 and up to Rs. 25,00,000'],
+ answer:2,
+ explanation:'Rule 155 applies to purchase of goods costing above Rs. 50,000 and up to Rs. 5,00,000 on each occasion (when not available on GeM), on the recommendations of a duly constituted Local Purchase Committee of three members.'},
+
+{id:45, chapter:'ch6', type:'ar', difficulty:'tricky',
+ text:'Assertion (A): Advertised Tender Enquiry must be used for procurement of goods of estimated value of Rs. 50 lakhs and above.\nReason (R): Rule 161 of GFR 2017 mandates this, subject to exceptions in Rules 154, 155, 162 and 166.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both A and R are fully correct. Rule 161(i) mandates Advertised Tender Enquiry for estimated value of Rs. 50 lakhs and above, subject to exceptions in Rules 154, 155, 162 and 166. R correctly and completely explains A.'},
+
+{id:46, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Under Rule 162, Limited Tender Enquiry may ordinarily be adopted when estimated value of goods to be procured is:',
+ options:['Up to Rs. 25 lakhs','Up to Rs. 50 lakhs','Up to Rs. 1 crore','Up to Rs. 2 crore'],
+ answer:1,
+ explanation:'Rule 162(i) specifies that Limited Tender Enquiry may be adopted when the estimated value of goods to be procured is up to Rupees Fifty Lakhs. The number of supplier firms must be more than three.'},
+
+{id:47, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'In a Limited Tender Enquiry, an unsolicited bid is received from a firm not on the registered suppliers list. Under Rule 162, this bid should be:',
+ options:['Considered if it is the lowest bid','Accepted if approved by the Head of Department','Not accepted; but the firm may register and bid in the next round','Returned with a formal rejection letter'],
+ answer:2,
+ explanation:'Rule 162(ii) is explicit — unsolicited bids shall not be accepted. However, Ministries/Departments should evolve a system by which interested firms can register and bid in the next round of tendering.'},
+
+{id:48, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Which of the following is NOT a standard method for obtaining bids under Rule 158?',
+ options:['Advertised Tender Enquiry','Single Tender Enquiry','Request for Quotation','Electronic Reverse Auctions'],
+ answer:2,
+ explanation:'Rule 158 lists five standard methods: (i) Advertised Tender Enquiry, (ii) Limited Tender Enquiry, (iii) Two-Stage Bidding, (iv) Single Tender Enquiry, and (v) Electronic Reverse Auctions. "Request for Quotation" is not listed as a method under Rule 158.'},
+
+{id:49, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A Ministry intends to procure sophisticated high-value machinery but cannot frame detailed specifications without technical inputs from bidders. The appropriate procurement method is:',
+ options:['Single Tender Enquiry','Limited Tender Enquiry','Two-Stage Bidding under Rule 164','Electronic Reverse Auction under Rule 167'],
+ answer:2,
+ explanation:'Rule 164 specifically provides for Two-Stage Bidding when it is not feasible to formulate detailed specifications without receiving technical inputs from bidders, when goods are subject to rapid technological advances, or for research/study contracts. This exactly fits the scenario described.'},
+
+{id:50, chapter:'ch6', type:'ar', difficulty:'application',
+ text:'Assertion (A): In Electronic Reverse Auction, bidders present successively more favourable bids during a scheduled time period, and bids are evaluated automatically.\nReason (R): Electronic Reverse Auction is defined and governed under Rule 167 of GFR 2017.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both A and R are correct. Rule 167 defines Electronic Reverse Auction as an online real-time purchasing technique involving presentation by bidders of successively more favourable bids during a scheduled period, with automatic evaluation. R correctly identifies the governing rule.'},
+
+{id:51, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'The minimum time to be allowed for submission of bids in Advertised Tender Enquiry (domestic bidders only) is ordinarily:',
+ options:['One week','Two weeks','Three weeks','Four weeks'],
+ answer:2,
+ explanation:'Rule 161(vi) states that ordinarily, the minimum time to be allowed for submission of bids should be three weeks from the date of publication of the tender notice or availability of the bidding document, whichever is later. For foreign bidders too, the minimum is four weeks.'},
+
+{id:52, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 163 (Two Bid System), both the technical and financial bids are submitted by the bidder. What is the correct procedure for opening?',
+ options:['Both envelopes are opened simultaneously on the due date','Technical bid is opened first; financial bids of technically qualified offers are opened at a second stage','Financial bid is opened first to shortlist; then technical bid is verified','Both bids are opened by a Purchase Committee in a single session'],
+ answer:1,
+ explanation:'Rule 163 is clear — the technical bids are opened first and evaluated by a competent committee. At the second stage, financial bids of only the technically acceptable offers are opened after intimating the qualifying bidders the date and time for financial bid opening.'},
+
+{id:53, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Bid Security under Rule 170(i) should ordinarily range between what percentage of the estimated value of goods?',
+ options:['1% to 3%','2% to 5%','5% to 10%','3% to 7%'],
+ answer:1,
+ explanation:'Rule 170(i) specifies that the amount of bid security should ordinarily range between two percent to five percent of the estimated value of the goods to be procured.'},
+
+{id:54, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A contract for consultancy services is valued at Rs. 20 lakh. Under the amended Rule 171(i), what is the required Performance Security range?',
+ options:['2% to 5% of contract value','3% to 5% of contract value','5% to 10% of contract value','10% to 15% of contract value'],
+ answer:1,
+ explanation:'Rule 171(i) as amended states that Performance Security for procurement of Goods/Consultancy Services/Non-Consultancy Services should be for an amount of three to five percent (3–5%) of the contract value. The 3–10% range applies to procurement of works.'},
+
+{id:55, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Performance Security should remain valid for how many days beyond the date of completion of all contractual obligations (including warranty)?',
+ options:['30 days','45 days','60 days','90 days'],
+ answer:2,
+ explanation:'Rule 171(ii) explicitly states that Performance Security should remain valid for a period of sixty days beyond the date of completion of all contractual obligations of the supplier including warranty obligations.'},
+
+{id:56, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 172(1), the maximum advance payment permitted to a State Government agency or Public Sector Undertaking is:',
+ options:['30% of contract value','40% of contract value','50% of contract value','25% of contract value'],
+ answer:1,
+ explanation:'Rule 172(1) differentiates: (a) Private firms — max 30%, (b) State/Central Government agencies or PSUs — max 40%, (c) Maintenance contracts — amount payable for six months under the contract. Forty percent applies to government agencies/PSUs.'},
+
+{id:57, chapter:'ch6', type:'ar', difficulty:'recall',
+ text:'Assertion (A): Rule 173 of GFR 2017 mandates transparency, competition, fairness and elimination of arbitrariness in procurement.\nReason (R): Lack of competition under Rule 173(xix) shall be determined solely on the basis of the number of bidders — if only one bid is received, the process must be cancelled.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'Assertion A is correct. However, Rule 173(xx) explicitly states that lack of competition shall NOT be determined solely on the basis of the number of bidders. Even with one bid, the process may be considered valid if the procurement was properly advertised, qualification criteria were not unduly restrictive, and prices are reasonable. So A is true, R is false.'},
+
+{id:58, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Rule 174 of GFR 2017 deals with:',
+ options:['Transparency, competition and fairness in procurement','Code of Integrity for Public Procurement','Efficiency, Economy and Accountability in Public Procurement System','Buy-Back Offer'],
+ answer:2,
+ explanation:'Rule 174 specifically deals with Efficiency, Economy and Accountability in the Public Procurement System, covering time frames for procurement stages, delegation of purchasing powers, and placement of contracts within bid validity period.'},
+
+{id:59, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A Purchase Committee is constituted to procure goods worth Rs. 60 lakhs. Under Rule 173(xxii), which of the following is mandatory?',
+ options:['All members must be from the Finance Wing','No member of the Purchase Committee should be reporting directly to any other member of the Committee','The committee must have at least five members','The committee must be chaired by the Head of Department'],
+ answer:1,
+ explanation:'Rule 173(xxii) specifies that in case a purchase committee is constituted for procurement exceeding Rs. 50 lakhs, no member of the purchase committee should be reporting directly to any other member of such committee — to prevent conflict of interest.'},
+
+{id:60, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Rule 175 of GFR 2017 deals with the Code of Integrity. Which of the following acts is NOT explicitly prohibited under it?',
+ options:['Bid rigging and anticompetitive behaviour','Coercion or threat to influence procurement','Obstruction of any investigation or auditing of a procurement process','Submitting a bid that is lower than cost price'],
+ answer:3,
+ explanation:'Rule 175(1) prohibits: bribery, misrepresentation, collusion/bid rigging, improper use of information, financial transactions with officials, coercion, obstruction of investigation, and false declarations. Submitting a bid below cost price is not prohibited under the Code of Integrity (it may be addressed under other rules, e.g., as an unresponsive bid if NIL charges).'},
+
+{id:61, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Rule 176 of GFR 2017 deals with:',
+ options:['Code of Integrity','Buy-Back Offer','Electronic Reverse Auction','Maintenance Contract'],
+ answer:1,
+ explanation:'Rule 176 deals with Buy-Back Offer — when an existing old item is replaced with a new one, and the department wishes to trade the old item while purchasing the new one.'},
+
+{id:62, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'Which of the following is the CORRECT definition of "Consulting Service" under Rule 177 of GFR 2017?',
+ options:['Services involving physical, measurable deliverables such as maintenance and vehicle hiring','Services primarily involving non-physical, project-specific, intellectual and procedural processes where outcomes would vary from consultant to consultant; it also includes direct engagement of retired Government servants','Services primarily involving non-physical, intellectual processes where outcomes would vary from consultant to consultant; excludes direct engagement of retired Government servants','Any service procured from an external agency involving professional expertise'],
+ answer:2,
+ explanation:'Rule 177 defines Consulting Service precisely as involving primarily non-physical, project-specific, intellectual and procedural processes where outcomes/deliverables would vary from consultant to consultant. Crucially, it explicitly does NOT include direct engagement of retired Government servants.'},
+
+{id:63, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Under Rule 183, when must an enquiry for Expression of Interest from consultants be published on GeM/CPPP?',
+ options:['When estimated cost of consulting service is up to Rs. 25 lakhs','When estimated cost of consulting service is up to Rs. 50 lakhs','When estimated cost of consulting service is above Rs. 50 lakhs','For all consulting services regardless of value'],
+ answer:2,
+ explanation:'Rule 183(ii) requires that when the estimated cost of consulting services exceeds Rs. 50 lakhs, an Expression of Interest must be published on GeM as well as GeM-CPPP (in addition to informal enquiries). Up to Rs. 50 lakhs, only informal/formal enquiries from other Ministries and organisations suffice.'},
+
+{id:64, chapter:'ch6', type:'ar', difficulty:'application',
+ text:'Assertion (A): Terms of Reference (TOR) under Rule 185 must include the precise statement of objectives, tasks to be carried out, schedule, support from Ministry/Department, and final outputs required.\nReason (R): TOR is the document used by the Ministry to seek technical and financial proposals from consultants.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:2,
+ explanation:'Assertion A is correct — Rule 185 lists these five elements of TOR. However, the document used to seek technical and financial proposals is the RFP (Request for Proposal) under Rule 186 — the TOR forms part of the RFP, it is not the document seeking proposals. So A is true, R is false.'},
+
+{id:65, chapter:'ch6', type:'mcq', difficulty:'recall',
+ text:'Under Rule 192 (QCBS), the weightage of technical parameters in the combined score shall in no case exceed:',
+ options:['50 percent','60 percent','70 percent','80 percent'],
+ answer:3,
+ explanation:'Rule 192(iv) explicitly states that the weightage of technical parameters (non-financial parameters) shall in no case exceed 80 percent in QCBS evaluation.'},
+
+{id:66, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A Ministry needs to procure standard auditing services for which well-established methodologies exist. Which selection method is most appropriate under GFR?',
+ options:['Quality and Cost Based Selection (QCBS)','Least Cost System (LCS)','Single Source Selection by nomination','Two-Stage Bidding'],
+ answer:1,
+ explanation:'Rule 193 specifies that Least Cost System (LCS) is appropriate for assignments of a standard or routine nature — such as audits and engineering design of non-complex works — where well-established methodologies, practices and standards exist. Unlike QCBS, there is no weightage for technical score.'},
+
+{id:67, chapter:'ch6', type:'mcq', difficulty:'tricky',
+ text:'Under Rule 196, competitions for Design of symbols/logos should be conducted in a transparent and fair manner. Which of the following is specifically mentioned as a requirement?',
+ options:['The award must be approved by the Finance Ministry','The competition must be open only to empanelled agencies','If selection is by a jury of experts, the composition of the jury may be notified','All submissions become the property of the Ministry regardless of outcome'],
+ answer:2,
+ explanation:'Rule 196 specifically mentions that if the selection has been by a jury of experts nominated for the purpose, the composition of the jury may also be notified. Wide publicity on the Ministry/Department website and CPPP is mandatory.'},
+
+{id:68, chapter:'ch6', type:'ar', difficulty:'recall',
+ text:'Assertion (A): "Non-Consulting Service" involves physical, measurable deliverables where performance standards can be consistently applied, and includes services like maintenance, vehicle hiring, and security.\nReason (R): This is defined under Rule 197 of GFR 2017.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both A and R are fully correct. Rule 197 defines Non-Consulting Service precisely as involving physical, measurable deliverables/outcomes where performance standards can be clearly identified and consistently applied, and lists maintenance, vehicle hiring, security, and other similar services. R correctly identifies the rule.'},
+
+{id:69, chapter:'ch6', type:'mcq', difficulty:'application',
+ text:'A Ministry needs to urgently procure a non-consulting service from a specifically chosen contractor in an exceptional situation. Under Rule 204, this requires:',
+ options:['Approval of the Finance Ministry only','Consultation with the Financial Adviser and detailed justification recorded in the proposal','Approval of the Comptroller and Auditor General','Publication of notice on CPPP within 30 days'],
+ answer:1,
+ explanation:'Rule 204 (Procurement of Non-consulting Services by nomination) allows procurement from a specifically chosen contractor in exceptional situations, but requires consultation with the Financial Adviser, and the detailed justification, circumstances, and special interest/purpose must form an integral part of the proposal.'},
+
+{id:70, chapter:'ch6', type:'ar', difficulty:'tricky',
+ text:'Assertion (A): For procurement of non-consulting services, if circumstances arise that are not covered under Rules 198 to 205, the procuring entity may refer to Rules 142 to 176 (Procurement of Goods).\nReason (R): Rule 206 of GFR 2017 provides for this cross-referencing, and in such cases reference to Consulting Services rules is specifically excluded.',
+ options:['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true but R is false','A is false and R is true'],
+ answer:0,
+ explanation:'Both A and R are fully and precisely correct. Rule 206 explicitly states that for circumstances not covered under Rules 198–205, the procuring entity may refer to Rules 142–176 (goods procurement rules) and specifically states "not to the procurement of consulting services." R correctly and completely explains A.'}
+
+];
+
+let answersVisible = false;
+let selectedAnswers = {};
+let stats = {answered:0, correct:0, wrong:0};
+
+function renderQuestions(filter) {
+  const container = document.getElementById('q-container');
+  container.innerHTML = '';
+  const filtered = filter === 'all' ? questions :
+    filter === 'ch2' ? questions.filter(q => q.chapter === 'ch2') :
+    filter === 'ch6' ? questions.filter(q => q.chapter === 'ch6') :
+    filter === 'ar'  ? questions.filter(q => q.type === 'ar') :
+    filter === 'app' ? questions.filter(q => q.difficulty === 'application' || q.difficulty === 'tricky') :
+    questions;
+
+  filtered.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.dataset.id = q.id;
+    div.dataset.chapter = q.chapter;
+    div.dataset.type = q.type;
+
+    const chTag = '';
+    const typeTag = q.type === 'ar'
+      ? '<span class="tag tag-ar">Assertion–Reason</span>'
+      : '';
+    const diffTag = (q.difficulty === 'application' || q.difficulty === 'tricky')
+      ? '<span class="tag tag-app">Application</span>' : '';
+
+    const arNote = q.type === 'ar'
+      ? `<div class="ar-note"><strong>Codes:</strong> (A) Both correct, R explains A &nbsp;|&nbsp; (B) Both correct, R doesn't explain A &nbsp;|&nbsp; (C) A correct, R wrong &nbsp;|&nbsp; (D) A wrong, R correct</div>` : '';
+
+    const qText = q.text.replace(/\n/g, '<br>');
+
+    const optLetters = ['A','B','C','D'];
+    const optionsHTML = q.options.map((opt, i) => {
+      const sel = selectedAnswers[q.id];
+      let cls = 'option';
+      if (answersVisible || sel !== undefined) {
+        if (i === q.answer) cls += ' correct';
+        else if (sel === i && sel !== q.answer) cls += ' wrong';
+        else if (sel === i) cls += ' selected';
+      } else if (sel === i) cls += ' selected';
+      return `<div class="${cls}" onclick="selectAnswer(${q.id}, ${i}, this)">
+        <span class="opt-letter">${optLetters[i]}</span>
+        <span>${opt}</span>
+      </div>`;
+    }).join('');
+
+    const expShow = (answersVisible || selectedAnswers[q.id] !== undefined) ? ' show' : '';
+
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${q.id}</span>
+        <div>
+          <div class="q-tags">${chTag}${typeTag}${diffTag}</div>
+        </div>
+      </div>
+      ${arNote}
+      <div class="q-text">${qText}</div>
+      <div class="options">${optionsHTML}</div>
+      <div class="answer-reveal${expShow}">
+        <strong>Answer: ${optLetters[q.answer]}</strong> &nbsp;—&nbsp; ${q.explanation}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function selectAnswer(qId, optIdx, el) {
+  if (answersVisible) return;
+  const q = questions.find(x => x.id === qId);
+  const card = document.querySelector(`.q-card[data-id="${qId}"]`);
+  const opts = card.querySelectorAll('.option');
+  const reveal = card.querySelector('.answer-reveal');
+  const optLetters = ['A','B','C','D'];
+
+  const prev = selectedAnswers[qId];
+  if (prev === undefined) {
+    stats.answered++;
+    if (optIdx === q.answer) stats.correct++;
+    else stats.wrong++;
+  } else {
+    if (prev === q.answer) stats.correct--;
+    else stats.wrong--;
+    if (optIdx === q.answer) stats.correct++;
+    else stats.wrong++;
+  }
+
+  selectedAnswers[qId] = optIdx;
+  opts.forEach((o, i) => {
+    o.classList.remove('selected','correct','wrong');
+    if (i === q.answer) o.classList.add('correct');
+    else if (i === optIdx && optIdx !== q.answer) o.classList.add('wrong');
+  });
+
+  reveal.innerHTML = `<strong>Answer: ${optLetters[q.answer]}</strong> &nbsp;—&nbsp; ${q.explanation}`;
+  reveal.classList.add('show');
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('stat-ans').textContent = stats.answered;
+  document.getElementById('stat-cor').textContent = stats.correct;
+  document.getElementById('stat-wrg').textContent = stats.wrong;
+  const pct = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+  document.getElementById('stat-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = Math.round((stats.answered / 70) * 100) + '%';
+}
+
+function toggleAllAnswers() {
+  answersVisible = !answersVisible;
+  const btn = document.querySelector('.show-answers-btn');
+  btn.textContent = answersVisible ? 'Hide All Answers' : 'Show All Answers';
+  document.querySelectorAll('.q-card').forEach(card => {
+    const qId = parseInt(card.dataset.id);
+    const q = questions.find(x => x.id === qId);
+    const opts = card.querySelectorAll('.option');
+    const reveal = card.querySelector('.answer-reveal');
+    const optLetters = ['A','B','C','D'];
+    opts.forEach((o, i) => {
+      o.classList.remove('selected','correct','wrong');
+      if (answersVisible) {
+        if (i === q.answer) o.classList.add('correct');
+        else if (selectedAnswers[qId] === i && selectedAnswers[qId] !== q.answer) o.classList.add('wrong');
+      } else {
+        if (selectedAnswers[qId] === q.answer && i === q.answer) o.classList.add('correct');
+        else if (selectedAnswers[qId] !== undefined && selectedAnswers[qId] !== q.answer && i === q.answer) o.classList.add('correct');
+        else if (selectedAnswers[qId] === i && selectedAnswers[qId] !== q.answer) o.classList.add('wrong');
+        else if (selectedAnswers[qId] === i) o.classList.add('selected');
+      }
+    });
+    if (answersVisible || selectedAnswers[qId] !== undefined) {
+      reveal.innerHTML = `<strong>Answer: ${optLetters[q.answer]}</strong> &nbsp;—&nbsp; ${q.explanation}`;
+      reveal.classList.add('show');
+    } else {
+      reveal.classList.remove('show');
+    }
+  });
+}
+
+function filterQ(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions(type);
+}
+
+function buildAnswerKey() {
+  const grid = document.getElementById('answer-grid');
+  const letters = ['A','B','C','D'];
+  questions.forEach(q => {
+    const item = document.createElement('div');
+    item.className = 'ak-item';
+    item.innerHTML = `<span class="ak-num">Q${q.id}</span><span class="ak-ans">${letters[q.answer]}</span><span style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${q.options[q.answer].substring(0,40)}${q.options[q.answer].length>40?'…':''}</span>`;
+    grid.appendChild(item);
+  });
+}
+
+renderQuestions('all');
+buildAnswerKey();
+</script>
+</body>
+</html>
